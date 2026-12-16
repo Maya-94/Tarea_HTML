@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Gestión de Ventas ABC</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #213042;
+            background-color: #8fa3bd;
+        }
+
+        header {
+            /* Capa oscura suave + imagen de fondo */
+            background-image: linear-gradient(rgba(18, 52, 90, 0.78), rgba(18, 52, 90, 0.78)), url("BANNER-VENTAS.png");
+            background-color: #12345a;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 420px auto; /* Controla qué tan pequeña se ve la imagen de fondo */
+            min-height: 220px;           /* Altura compacta del encabezado */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgb(236, 230, 230);
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        header p {
+            margin-top: 8px;
+            margin-bottom: 0;
+            font-size: 17px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        nav {
+            background-color: #06363b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: rgb(238, 230, 230);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        section, article, aside {
+            background-color: rgb(236, 230, 230);
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        }
+
+        h2 {
+            color: #12345a;
+        }
+
+        h3 {
+            color: #087e8b;
+        }
+
+        .imagen-proyecto {
+            width: 100%;
+            max-width: 650px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #087e8b;
+            color: rgb(238, 229, 229);
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .boton:hover {
+            background-color: #065c65;
+        }
+
+        .video {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+            aspect-ratio: 16 / 9;
+            margin: 20px auto;
+        }
+
+        .video iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        footer {
+            background-color: #12345a;
+            color: rgb(238, 229, 229);
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 6px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            header {
+                background-size: 280px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header>
+        <h1>Sistema de Gestión de Ventas ABC</h1>
+        <p>Organización, control y administración de tu negocio</p>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes-somos">Quiénes Somos</a>
+        <a href="#servicios">Servicios o Productos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio">
+            <h2>Bienvenidos a nuestro Sistema de Gestión de Ventas</h2>
+
+            <p>
+                El Sistema de Gestión de Ventas ABC es una propuesta
+                tecnológica diseñada para facilitar la administración
+                de las actividades comerciales de un negocio.
+                Su propósito es organizar la información de clientes,
+                productos, ventas y facturación en un solo lugar.
+            </p>
+
+            <p>
+                Con esta propuesta buscamos mejorar el control
+                de las operaciones comerciales y facilitar
+                la toma de decisiones.
+            </p>
+
+            <a href="#servicios" class="boton">
+                Conoce nuestros servicios
+            </a>
+        </section>
+
+        <!-- SECCIÓN QUIÉNES SOMOS -->
+        <section id="quienes-somos">
+            <h2>Quiénes Somos</h2>
+
+            <article>
+                <h3>Conoce nuestro proyecto</h3>
+
+                <p>
+                    El Sistema de Gestión de Ventas ABC es un proyecto
+                    web orientado a facilitar la administración y
+                    organización de los procesos comerciales de pequeños
+                    y medianos negocios. Esta propuesta surge de la
+                    necesidad de contar con herramientas tecnológicas
+                    que permitan mantener un mejor control de las
+                    actividades diarias de una empresa.
+                </p>
+
+                <p>
+                    Nuestro proyecto tiene como finalidad centralizar
+                    la información relacionada con los clientes,
+                    productos, inventario, ventas y facturación.
+                    Mediante una organización adecuada de estos datos,
+                    se busca reducir errores administrativos,
+                    optimizar el tiempo de trabajo y facilitar
+                    el seguimiento de las operaciones comerciales.
+                </p>
+
+                <p>
+                    Además, el sistema representa una alternativa
+                    para mejorar la organización empresarial,
+                    permitiendo consultar información importante
+                    y mantener un registro ordenado de las actividades.
+                    Su desarrollo está enfocado en ofrecer una propuesta
+                    sencilla, práctica y comprensible para los usuarios.
+                    De esta manera, el proyecto busca demostrar
+                    la importancia de las aplicaciones web en la
+                    gestión moderna de los negocios.
+                </p>
+            </article>
+
+            <h3>Nuestro proyecto</h3>
+
+            <img
+                class="imagen-proyecto"
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
+                alt="Terminal de pago utilizada en una operación comercial"
+            >
+        </section>
+
+        <!-- SECCIÓN SERVICIOS O PRODUCTOS -->
+        <section id="servicios">
+            <h2>Servicios o Productos</h2>
+
+            <p>
+                Nuestro proyecto contempla las siguientes
+                funcionalidades principales:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Gestión de clientes:</strong>
+                    organización y registro de información de clientes.
+                </li>
+
+                <li>
+                    <strong>Administración de productos:</strong>
+                    registro y consulta de los productos disponibles.
+                </li>
+
+                <li>
+                    <strong>Control de inventario:</strong>
+                    seguimiento de las existencias de productos.
+                </li>
+
+                <li>
+                    <strong>Registro de ventas:</strong>
+                    organización de las operaciones comerciales.
+                </li>
+
+                <li>
+                    <strong>Gestión de facturación:</strong>
+                    organización de la información de las facturas.
+                </li>
+
+                <li>
+                    <strong>Reportes comerciales:</strong>
+                    consulta de información relacionada con las ventas.
+                </li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+
+            <p>
+                Para obtener más información sobre nuestro proyecto,
+                puedes comunicarte mediante los siguientes medios:
+            </p>
+
+            <ul>
+                <li>
+                    Correo electrónico:
+                    <a href="mailto:fernandapianda@gmail.com">
+                        fernandapianda@gmail.com
+                    </a>
+                </li>
+
+                <li>
+                    Teléfono:
+                    <a href="tel:+593993683026">
+                        0993683026
+                    </a>
+                </li>
+
+                <li>
+                    Dirección: Quito - victoria central.
+                </li>
+
+                <li>
+                    Facebook:
+                    <a href="https://www.facebook.com/MetaForBusiness/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visitar Facebook
+                    </a>
+                </li>
+
+                <li>
+                    Instagram:
+                    <a href="https://www.instagram.com/metaforbusiness/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visitar Instagram
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- INFORMACIÓN COMPLEMENTARIA -->
+        <aside>
+            <h2>Información Complementaria</h2>
+
+            <h3>Beneficios del proyecto</h3>
+
+            <ul>
+                <li>Mejor organización de la información comercial.</li>
+                <li>Mayor control de clientes y productos.</li>
+                <li>Facilidad para consultar las ventas.</li>
+                <li>Optimización de los procesos administrativos.</li>
+            </ul>
+
+            <h3>Horario de atención</h3>
+
+            <p>
+                Lunes a viernes: 08:00 a 17:00.
+                <br>
+                Sábados: 09:00 a 13:00.
+            </p>
+        </aside>
+
+        <!-- SECCIÓN DEL VIDEO -->
+        <section id="video">
+            <h2>Video del proyecto</h2>
+
+            <p>
+                A continuación, se presenta un video explicativo
+                relacionado con el funcionamiento de un sistema
+                de gestión de ventas, inventario y facturación.
+            </p>
+
+            <div class="video">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/AmtdFddRANc"
+                    title="Guía básica de un sistema de gestión y facturación"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>
+            <strong>Desarrollado por:</strong>
+            [Pianda Mero Maria Fernanda]
+        </p>
+
+        <p>
+            <strong>Asignatura:</strong>
+            Desarrollo de Aplicaciones Web
+        </p>
+
+        <p>
+            <strong>Año:</strong> 2026
+        </p>
+
+        <p>
+            &copy; 2026 Sistema de Gestión de Ventas ABC.
+            Todos los derechos reservados.
+        </p>
+    </footer>
+
+</body>
+</html>
