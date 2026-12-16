@@ -4,409 +4,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Sistema de Gestión de Ventas ABC</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #213042;
-            background-color: #8fa3bd;
-        }
-
-        header {
-            /* Capa oscura suave + imagen de fondo */
-            background-image: linear-gradient(rgba(18, 52, 90, 0.78), rgba(18, 52, 90, 0.78)), url("BANNER-VENTAS.png");
-            background-color: #12345a;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: 420px auto; /* Controla qué tan pequeña se ve la imagen de fondo */
-            min-height: 220px;           /* Altura compacta del encabezado */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: rgb(236, 230, 230);
-            text-align: center;
-            padding: 30px 15px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 32px;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-        }
-
-        header p {
-            margin-top: 8px;
-            margin-bottom: 0;
-            font-size: 17px;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-        }
-
-        nav {
-            background-color: #06363b;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: rgb(238, 230, 230);
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 0 20px;
-        }
-
-        section, article, aside {
-            background-color: rgb(236, 230, 230);
-            padding: 25px;
-            margin-bottom: 22px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-        }
-
-        h2 {
-            color: #12345a;
-        }
-
-        h3 {
-            color: #087e8b;
-        }
-
-        .imagen-proyecto {
-            width: 100%;
-            max-width: 650px;
-            display: block;
-            margin: 20px auto;
-            border-radius: 10px;
-        }
-
-        ul {
-            padding-left: 25px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .boton {
-            display: inline-block;
-            background-color: #087e8b;
-            color: rgb(238, 229, 229);
-            padding: 10px 18px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-
-        .boton:hover {
-            background-color: #065c65;
-        }
-
-        .video {
-            position: relative;
-            width: 100%;
-            max-width: 750px;
-            aspect-ratio: 16 / 9;
-            margin: 20px auto;
-        }
-
-        .video iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        footer {
-            background-color: #12345a;
-            color: rgb(238, 229, 229);
-            text-align: center;
-            padding: 25px;
-        }
-
-        footer p {
-            margin: 5px;
-        }
-
-        @media (max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 6px;
-            }
-
-            header h1 {
-                font-size: 25px;
-            }
-
-            header {
-                background-size: 280px auto;
-            }
-        }
-    </style>
+    <!-- Bootstrap 5 CSS vía CDN -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    >
+    <!-- Bootstrap Icons vía CDN -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+    <!-- Estilos CSS3 personalizados -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ENCABEZADO PRINCIPAL -->
-    <header>
-        <h1>Sistema de Gestión de Ventas ABC</h1>
-        <p>Organización, control y administración de tu negocio</p>
+    <!-- ENCABEZADO CON IMAGEN DE FONDO -->
+    <header class="encabezado-abc text-center p-3">
+        <div class="container py-3">
+            <h1 class="fw-bold mb-1">Sistema de Gestión de Ventas ABC</h1>
+            <p class="lead mb-0">Organización, control y administración de tu negocio</p>
+        </div>
     </header>
 
-    <!-- MENÚ DE NAVEGACIÓN -->
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#quienes-somos">Quiénes Somos</a>
-        <a href="#servicios">Servicios o Productos</a>
-        <a href="#contacto">Contacto</a>
+    <!-- MENÚ DE NAVEGACIÓN RESPONSIVO -->
+    <nav class="navbar navbar-expand-lg navbar-dark barra-nav-abc sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#inicio">Ventas ABC</a>
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal"
+                aria-expanded="false"
+                aria-label="Alternar navegación"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios o Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main>
+    <main class="zona-principal-abc">
+        <div class="container my-3">
 
-        <!-- SECCIÓN INICIO -->
-        <section id="inicio">
-            <h2>Bienvenidos a nuestro Sistema de Gestión de Ventas</h2>
+            <!-- SECCIÓN INICIO -->
+            <section id="inicio" class="seccion-abc text-center p-3 m-3">
+                <div class="row justify-content-center py-4">
+                    <div class="col-12 col-lg-9">
+                        <h2 class="fw-bold mb-3">Bienvenidos a nuestro Sistema de Gestión de Ventas</h2>
+                        <p>
+                            El Sistema de Gestión de Ventas ABC es una propuesta tecnológica diseñada para
+                            facilitar la administración de las actividades comerciales de un negocio. Su
+                            propósito es organizar la información de clientes, productos, ventas y
+                            facturación en un solo lugar.
+                        </p>
+                        <p class="mb-4">
+                            Con esta propuesta buscamos mejorar el control de las operaciones comerciales y
+                            facilitar la toma de decisiones.
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="#servicios" class="btn btn-primary btn-lg px-4">
+                                Conoce nuestros servicios
+                            </a>
+                            <a href="#contacto" class="btn btn-outline-dark btn-lg px-4">
+                                Contáctanos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-            <p>
-                El Sistema de Gestión de Ventas ABC es una propuesta
-                tecnológica diseñada para facilitar la administración
-                de las actividades comerciales de un negocio.
-                Su propósito es organizar la información de clientes,
-                productos, ventas y facturación en un solo lugar.
-            </p>
+            <!-- SECCIÓN QUIÉNES SOMOS -->
+            <section id="quienes-somos" class="seccion-abc seccion-nosotros-abc p-3 m-3">
+                <div class="container py-2">
+                    <h2 class="titulo-nosotros fw-bold mb-4">Quiénes Somos</h2>
 
-            <p>
-                Con esta propuesta buscamos mejorar el control
-                de las operaciones comerciales y facilitar
-                la toma de decisiones.
-            </p>
+                    <!-- Imagen panorámica superior -->
+                    <div class="mb-4">
+                        <img
+                            src="img/1.jpg"
+                            alt="Equipo de trabajo colaborando en el proyecto"
+                            class="img-fluid foto-panoramica-abc shadow-sm"
+                        >
+                    </div>
 
-            <a href="#servicios" class="boton">
-                Conoce nuestros servicios
-            </a>
-        </section>
+                    <!-- Distribución en columnas debajo de la imagen -->
+                    <article class="p-3">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-12 col-md-4 col-lg-3">
+                                <h3 class="h6 fw-semibold subtitulo-lateral-abc mb-2">
+                                    Nuestro proyecto, nuestra visión
+                                </h3>
+                                <p class="cita-lateral-abc mb-0">
+                                    Buscamos centralizar clientes, productos, inventario, ventas y facturación
+                                    para mejorar el control diario y la toma de decisiones.
+                                </p>
+                            </div>
 
-        <!-- SECCIÓN QUIÉNES SOMOS -->
-        <section id="quienes-somos">
-            <h2>Quiénes Somos</h2>
+                            <div class="col-12 col-md-8 col-lg-5">
+                                <p class="texto-historia-abc mb-3">
+                                    El Sistema de Gestión de Ventas ABC es un proyecto web orientado a
+                                    facilitar la administración y organización de los procesos comerciales de
+                                    pequeños y medianos negocios. Surge de la necesidad de contar con
+                                    herramientas tecnológicas que permitan mantener un mejor control de las
+                                    actividades diarias de una empresa.
+                                </p>
+                                <p class="texto-historia-abc mb-3">
+                                    Nuestro proyecto tiene como finalidad centralizar la información de
+                                    clientes, productos, inventario, ventas y facturación. Mediante una
+                                    organización adecuada de estos datos, se busca reducir errores
+                                    administrativos, optimizar el tiempo de trabajo y facilitar el
+                                    seguimiento de las operaciones comerciales.
+                                </p>
+                                <p class="texto-historia-abc mb-0">
+                                    Además, el sistema representa una alternativa sencilla, práctica y
+                                    comprensible para los usuarios, demostrando la importancia de las
+                                    aplicaciones web en la gestión moderna de los negocios.
+                                </p>
+                            </div>
 
-            <article>
-                <h3>Conoce nuestro proyecto</h3>
+                            <!-- Ilustración de apoyo sin texto al lado -->
+                            <div class="col-12 col-lg-4 text-center">
+                                <img
+                                    src="img/2.jpg"
+                                    alt="Ilustración de gestión comercial y análisis de ventas"
+                                    class="img-fluid ilustracion-apoyo-abc shadow-sm"
+                                >
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-                <p>
-                    El Sistema de Gestión de Ventas ABC es un proyecto
-                    web orientado a facilitar la administración y
-                    organización de los procesos comerciales de pequeños
-                    y medianos negocios. Esta propuesta surge de la
-                    necesidad de contar con herramientas tecnológicas
-                    que permitan mantener un mejor control de las
-                    actividades diarias de una empresa.
-                </p>
+            <!-- SECCIÓN SERVICIOS O PRODUCTOS -->
+            <section id="servicios" class="seccion-abc p-3 m-3">
+                <div class="container py-2">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-2">Servicios o Productos</h2>
+                        <p class="mb-0">
+                            Nuestro proyecto contempla las siguientes funcionalidades principales:
+                        </p>
+                    </div>
 
-                <p>
-                    Nuestro proyecto tiene como finalidad centralizar
-                    la información relacionada con los clientes,
-                    productos, inventario, ventas y facturación.
-                    Mediante una organización adecuada de estos datos,
-                    se busca reducir errores administrativos,
-                    optimizar el tiempo de trabajo y facilitar
-                    el seguimiento de las operaciones comerciales.
-                </p>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo mb-4">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Gestión de clientes</h3>
+                                    <p class="card-text mb-4">
+                                        Organización y registro de información de clientes de forma ordenada y accesible.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas mt-auto">
+                                        Saber más <span class="flecha-circulo"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
 
-                <p>
-                    Además, el sistema representa una alternativa
-                    para mejorar la organización empresarial,
-                    permitiendo consultar información importante
-                    y mantener un registro ordenado de las actividades.
-                    Su desarrollo está enfocado en ofrecer una propuesta
-                    sencilla, práctica y comprensible para los usuarios.
-                    De esta manera, el proyecto busca demostrar
-                    la importancia de las aplicaciones web en la
-                    gestión moderna de los negocios.
-                </p>
-            </article>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio tarjeta-destacada shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo icono-destacado mb-4">
+                                        <i class="bi bi-box-seam-fill"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Administración de productos</h3>
+                                    <p class="card-text mb-4">
+                                        Registro y consulta rápida de los productos disponibles para la venta.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas enlace-claro mt-auto">
+                                        Saber más <span class="flecha-circulo flecha-clara"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
 
-            <h3>Nuestro proyecto</h3>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo mb-4">
+                                        <i class="bi bi-clipboard-check-fill"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Control de inventario</h3>
+                                    <p class="card-text mb-4">
+                                        Seguimiento constante de las existencias de productos del negocio.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas mt-auto">
+                                        Saber más <span class="flecha-circulo"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
 
-            <img
-                class="imagen-proyecto"
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
-                alt="Terminal de pago utilizada en una operación comercial"
-            >
-        </section>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo mb-4">
+                                        <i class="bi bi-cart-check-fill"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Registro de ventas</h3>
+                                    <p class="card-text mb-4">
+                                        Organización clara de las operaciones comerciales realizadas cada día.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas mt-auto">
+                                        Saber más <span class="flecha-circulo"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
 
-        <!-- SECCIÓN SERVICIOS O PRODUCTOS -->
-        <section id="servicios">
-            <h2>Servicios o Productos</h2>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo mb-4">
+                                        <i class="bi bi-receipt-cutoff"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Gestión de facturación</h3>
+                                    <p class="card-text mb-4">
+                                        Organización estructurada de la información de las facturas emitidas.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas mt-auto">
+                                        Saber más <span class="flecha-circulo"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
 
-            <p>
-                Nuestro proyecto contempla las siguientes
-                funcionalidades principales:
-            </p>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article class="card h-100 tarjeta-servicio shadow-sm">
+                                <div class="card-body d-flex flex-column p-4">
+                                    <div class="icono-circulo mb-4">
+                                        <i class="bi bi-bar-chart-line-fill"></i>
+                                    </div>
+                                    <h3 class="card-title h4 fw-bold mb-2">Reportes comerciales</h3>
+                                    <p class="card-text mb-4">
+                                        Consulta de información relacionada con las ventas para decidir mejor.
+                                    </p>
+                                    <a href="#contacto" class="enlace-mas mt-auto">
+                                        Saber más <span class="flecha-circulo"><i class="bi bi-arrow-up-right"></i></span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-            <ul>
-                <li>
-                    <strong>Gestión de clientes:</strong>
-                    organización y registro de información de clientes.
-                </li>
+            <!-- SECCIÓN CONTACTO -->
+            <section id="contacto" class="seccion-contacto-abc p-3 m-3">
+                <div class="container py-2">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-2">Contacto</h2>
+                        <p class="mx-auto texto-guia-contacto mb-0">
+                            Para obtener más información sobre nuestro proyecto, envíanos un mensaje o
+                            comunícate mediante nuestros canales oficiales.
+                        </p>
+                    </div>
 
-                <li>
-                    <strong>Administración de productos:</strong>
-                    registro y consulta de los productos disponibles.
-                </li>
+                    <div class="card contenedor-contacto-card border-0 shadow p-3">
+                        <div class="row g-4 align-items-stretch">
 
-                <li>
-                    <strong>Control de inventario:</strong>
-                    seguimiento de las existencias de productos.
-                </li>
+                            <!-- Panel lateral verde -->
+                            <div class="col-12 col-lg-5">
+                                <div class="panel-info-verde p-4 h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <h3 class="h4 fw-bold text-white mb-2">Información de Contacto</h3>
+                                        <p class="texto-panel-verde mb-4">
+                                            Centraliza clientes, productos, inventario, ventas y facturación en
+                                            un solo lugar. Escríbenos o contáctanos por estos medios:
+                                        </p>
 
-                <li>
-                    <strong>Registro de ventas:</strong>
-                    organización de las operaciones comerciales.
-                </li>
+                                        <ul class="list-unstyled mb-4">
+                                            <li class="d-flex align-items-center gap-3 mb-3">
+                                                <i class="bi bi-telephone-fill fs-5"></i>
+                                                <a href="tel:+593993683026" class="enlace-panel">0993683026</a>
+                                            </li>
+                                            <li class="d-flex align-items-center gap-3 mb-3">
+                                                <i class="bi bi-envelope-fill fs-5"></i>
+                                                <a href="mailto:fernandapianda@gmail.com" class="enlace-panel text-break">
+                                                    fernandapianda@gmail.com
+                                                </a>
+                                            </li>
+                                            <li class="d-flex align-items-center gap-3">
+                                                <i class="bi bi-geo-alt-fill fs-5"></i>
+                                                <span class="enlace-panel">Quito - Victoria Central</span>
+                                            </li>
+                                        </ul>
+                                    </div>
 
-                <li>
-                    <strong>Gestión de facturación:</strong>
-                    organización de la información de las facturas.
-                </li>
+                                    <div class="pt-3 border-top border-light border-opacity-25">
+                                        <p class="small fw-semibold text-white mb-2">Redes sociales y ubicación</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a
+                                                href="https://www.facebook.com/MetaForBusiness/"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="btn btn-sm btn-light fw-semibold"
+                                            >
+                                                <i class="bi bi-facebook me-1"></i> Facebook
+                                            </a>
+                                            <a
+                                                href="https://www.instagram.com/metaforbusiness/"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="btn btn-sm btn-outline-light fw-semibold"
+                                            >
+                                                <i class="bi bi-instagram me-1"></i> Instagram
+                                            </a>
+                                            <a
+                                                href="https://maps.google.com/?q=Quito+Victoria+Central"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="btn btn-sm btn-outline-light fw-semibold"
+                                            >
+                                                <i class="bi bi-map me-1"></i> Mapa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                <li>
-                    <strong>Reportes comerciales:</strong>
-                    consulta de información relacionada con las ventas.
-                </li>
-            </ul>
-        </section>
+                            <!-- Formulario de contacto -->
+                            <div class="col-12 col-lg-7">
+                                <div class="p-3 p-md-4 h-100 d-flex flex-column justify-content-center">
+                                    <form action="#" method="post">
+                                        <div class="row g-4 mb-3">
+                                            <div class="col-12 col-sm-6">
+                                                <label for="nombre" class="form-label etiqueta-linea">Nombre</label>
+                                                <input
+                                                    type="text"
+                                                    class="form-control input-linea"
+                                                    id="nombre"
+                                                    name="nombre"
+                                                    placeholder="Tu nombre"
+                                                    required
+                                                >
+                                            </div>
 
-        <!-- SECCIÓN CONTACTO -->
-        <section id="contacto">
-            <h2>Contacto</h2>
+                                            <div class="col-12 col-sm-6">
+                                                <label for="correo" class="form-label etiqueta-linea">Correo electrónico</label>
+                                                <input
+                                                    type="email"
+                                                    class="form-control input-linea"
+                                                    id="correo"
+                                                    name="correo"
+                                                    placeholder="correo@ejemplo.com"
+                                                    required
+                                                >
+                                            </div>
+                                        </div>
 
-            <p>
-                Para obtener más información sobre nuestro proyecto,
-                puedes comunicarte mediante los siguientes medios:
-            </p>
+                                        <div class="mb-3">
+                                            <label for="asunto" class="form-label etiqueta-linea">Asunto</label>
+                                            <input
+                                                type="text"
+                                                class="form-control input-linea"
+                                                id="asunto"
+                                                name="asunto"
+                                                placeholder="Asunto del mensaje"
+                                                required
+                                            >
+                                        </div>
 
-            <ul>
-                <li>
-                    Correo electrónico:
-                    <a href="mailto:fernandapianda@gmail.com">
-                        fernandapianda@gmail.com
-                    </a>
-                </li>
+                                        <div class="mb-4">
+                                            <label for="mensaje" class="form-label etiqueta-linea">Mensaje</label>
+                                            <textarea
+                                                class="form-control input-linea"
+                                                id="mensaje"
+                                                name="mensaje"
+                                                rows="4"
+                                                placeholder="Escribe tu mensaje aquí..."
+                                                required
+                                            ></textarea>
+                                        </div>
 
-                <li>
-                    Teléfono:
-                    <a href="tel:+593993683026">
-                        0993683026
-                    </a>
-                </li>
+                                        <button type="submit" class="btn btn-enviar-esmeralda px-4 py-2">
+                                            Enviar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
 
-                <li>
-                    Dirección: Quito - victoria central.
-                </li>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                <li>
-                    Facebook:
-                    <a href="https://www.facebook.com/MetaForBusiness/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Visitar Facebook
-                    </a>
-                </li>
+            <!-- INFORMACIÓN COMPLEMENTARIA -->
+            <aside class="seccion-abc p-3 m-3">
+                <div class="container py-2">
+                    <h2 class="fw-bold mb-3">Información Complementaria</h2>
 
-                <li>
-                    Instagram:
-                    <a href="https://www.instagram.com/metaforbusiness/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Visitar Instagram
-                    </a>
-                </li>
-            </ul>
-        </section>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-7">
+                            <h3 class="h5 fw-bold">Beneficios </h3>
+                            <ul class="mb-0">
+                                <li>Mejor organización de la información comercial.</li>
+                                <li>Mayor control de clientes y productos.</li>
+                                <li>Facilidad para consultar las ventas.</li>
+                                <li>Optimización de los procesos administrativos.</li>
+                            </ul>
+                        </div>
 
-        <!-- INFORMACIÓN COMPLEMENTARIA -->
-        <aside>
-            <h2>Información Complementaria</h2>
+                        <div class="col-12 col-md-5">
+                            <h3 class="h5 fw-bold">Horario de atención</h3>
+                            <p class="mb-0">
+                                Lunes a viernes: 08:00 a 17:00.<br>
+                                Sábados: 09:00 a 13:00.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
 
-            <h3>Beneficios del proyecto</h3>
+            <!-- SECCIÓN DEL VIDEO -->
+            <section id="video" class="seccion-abc text-center p-3 m-3">
+                <div class="container py-2">
+                    <h2 class="fw-bold mb-2">Video del proyecto</h2>
+                    <p class="mb-4">
+                        A continuación, se presenta un video explicativo relacionado con el funcionamiento
+                        de un sistema de gestión de ventas, inventario y facturación.
+                    </p>
 
-            <ul>
-                <li>Mejor organización de la información comercial.</li>
-                <li>Mayor control de clientes y productos.</li>
-                <li>Facilidad para consultar las ventas.</li>
-                <li>Optimización de los procesos administrativos.</li>
-            </ul>
+                    <div class="video ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/AmtdFddRANc"
+                            title="Guía básica de un sistema de gestión y facturación"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
 
-            <h3>Horario de atención</h3>
-
-            <p>
-                Lunes a viernes: 08:00 a 17:00.
-                <br>
-                Sábados: 09:00 a 13:00.
-            </p>
-        </aside>
-
-        <!-- SECCIÓN DEL VIDEO -->
-        <section id="video">
-            <h2>Video del proyecto</h2>
-
-            <p>
-                A continuación, se presenta un video explicativo
-                relacionado con el funcionamiento de un sistema
-                de gestión de ventas, inventario y facturación.
-            </p>
-
-            <div class="video">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/AmtdFddRANc"
-                    title="Guía básica de un sistema de gestión y facturación"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
-            </div>
-        </section>
-
+        </div>
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer>
-        <p>
-            <strong>Desarrollado por:</strong>
-            [Pianda Mero Maria Fernanda]
-        </p>
-
-        <p>
-            <strong>Asignatura:</strong>
-            Desarrollo de Aplicaciones Web
-        </p>
-
-        <p>
-            <strong>Año:</strong> 2026
-        </p>
-
-        <p>
-            &copy; 2026 Sistema de Gestión de Ventas ABC.
-            Todos los derechos reservados.
-        </p>
-    </footer>
-
-</body>
-</html>
+    <footer class="pie-abc text-center p-3">
+        <div class="container">
+            <p class="mb-1"><strong>Desarrollado por:</strong> Pianda Fernanda
